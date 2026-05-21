@@ -1,0 +1,50 @@
+set_location:
+  name: Set Cat Location
+  description: Manually override the state/location of a specific cat.
+  fields:
+    cat_name:
+      name: Cat Name
+      description: The name of the cat (exactly as configured in the integration).
+      required: true
+      example: "Winston"
+      selector:
+        text:
+    location:
+      name: Location
+      description: The new location (e.g. inside, outside).
+      required: true
+      example: "inside"
+      selector:
+        select:
+          options:
+            - inside
+            - outside
+
+learn_event:
+  name: Learn Event
+  description: Assign an unassigned door event to a cat.
+  fields:
+    event_id:
+      name: Event ID
+      description: The ID of the unassigned event.
+      required: true
+      example: "evt_1234567890"
+      selector:
+        text:
+    cat_name:
+      name: Cat Name
+      description: The name of the cat.
+      required: true
+      example: "Winston"
+      selector:
+        text:
+    direction:
+      name: Direction
+      description: The direction of the passage (in or out).
+      required: true
+      example: "in"
+      selector:
+        select:
+          options:
+            - in
+            - out
